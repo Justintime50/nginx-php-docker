@@ -1,5 +1,5 @@
 ARG PHP_VERSION=8.5
-FROM php:${PHP_VERSION}-fpm-alpine
+FROM php:${PHP_VERSION}-fpm-alpine3.24
 
 # PHP_CPPFLAGS are used by the docker-php-ext-* scripts
 ARG PHP_CPPFLAGS="$PHP_CPPFLAGS"
