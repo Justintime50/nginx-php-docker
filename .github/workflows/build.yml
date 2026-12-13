@@ -9,12 +9,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: hadolint/hadolint-action@v3.5.0
   sh-checker:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: luizm/action-sh-checker@master
-        env:
-          SHFMT_OPTS: -i 4 -d
+    uses: justintime50/composite-actions/.github/workflows/shell-lint.yml@v1
   build:
     runs-on: ubuntu-latest
     strategy:
