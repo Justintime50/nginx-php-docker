@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php_version: ['8.2', '8.3', '8.4', '8.5']
+        php_version: ['8.3', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-qemu-action@v4

@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php_version: ['8.2', '8.3', '8.4', '8.5']
+        php_version: ['8.3', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v7
       - name: Build Docker image
@@ -32,3 +32,4 @@ jobs:
             test "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1/.hidden.xml)" = 403
             curl -fsS -o /dev/null http://127.0.0.1/test.css
           '
+          docker exec nginx-php /bin/sh -ec 'php -v > /dev/null 2> /tmp/php-errors; cat /tmp/php-errors; test ! -s /tmp/php-errors'

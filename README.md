@@ -74,10 +74,11 @@ Tags for this image follow the syntax of `PHP_VERSION-IMAGE_VERSION`; for instan
 
 ### PHP Versions
 
+- `8.6` - uses the latest release on the PHP 8.6 Alpine track. Default image. (Starting with image version `39`)
 - `8.5` - uses the latest release on the PHP 8.5 Alpine track. (Starting with image version `36`)
 - `8.4` - uses the latest release on the PHP 8.4 Alpine track. (Starting with image version `21`)
 - `8.3` - uses the latest release on the PHP 8.3 Alpine track. (Starting with image version `18`)
-- `8.2` - uses the latest release on the PHP 8.2 Alpine track. (Starting with image version `12`)
+- `8.2` - **DEPRECATED** uses the latest release on the PHP 8.2 Alpine track. (Dropped support with image version `39`)
 - `8.1` - **DEPRECATED** uses the latest release on the PHP 8.1 Alpine track. (Dropped support with image version `36`)
 - `8.0` - **DEPRECATED** uses the latest release on the PHP 8.0 Alpine track. (Dropped support with image version `19`)
 - `7.4` - **DEPRECATED** uses the latest release on the PHP 7.4 Alpine track. (Dropped support with image version `19`)
@@ -117,9 +118,9 @@ GitHub Actions will automatically build and push supported tags to Docker Hub on
 ### Manual Builds
 
 ```sh
-docker build -t justintime50/nginx-php:8.5-38 --build-arg PHP_VERSION=8.5 .
+docker build -t justintime50/nginx-php:8.6-39 --build-arg PHP_VERSION=8.6 .
 
-sudo docker push justintime50/nginx-php:8.5-38
+sudo docker push justintime50/nginx-php:8.6-39
 ```
 
 ### msmtp (Mail Client)

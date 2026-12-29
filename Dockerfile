@@ -1,4 +1,4 @@
-ARG PHP_VERSION=8.5
+ARG PHP_VERSION=8.6
 FROM php:${PHP_VERSION}-fpm-alpine3.24
 
 # PHP_CPPFLAGS are used by the docker-php-ext-* scripts
@@ -29,6 +29,8 @@ RUN apk add --no-cache --update \
     libpng~=1 \
     libpng-dev~=1 \
     libwebp~=1 \
+    libwebpdemux~=1 \
+    libwebpmux~=1 \
     libwebp-dev~=1 \
     # Install zip for csv functionality
     libzip~=1 \
@@ -42,8 +44,19 @@ RUN apk add --no-cache --update \
     gcc \
     libc-dev \
     make \
-    && pecl install \
-        redis \
+    # PHP 8.6 and later no longer include PECL, so build the latest stable Redis release from source
+    && if command -v pecl >/dev/null 2>&1; then \
+        pecl install \
+            redis; \
+    else \
+        ( \
+            redis_version="$(curl -fsSL https://pecl.php.net/rest/r/redis/stable.txt)" \
+            && curl -fsSL "https://pecl.php.net/get/redis-${redis_version}.tgz" -o /tmp/redis.tgz \
+            && mkdir /tmp/redis \
+            && tar -xzf /tmp/redis.tgz -C /tmp/redis \
+            && docker-php-ext-install "/tmp/redis/redis-${redis_version}" \
+        ); \
+    fi \
     && docker-php-ext-enable \
         redis \
     # Configure image library
