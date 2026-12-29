@@ -1,4 +1,7 @@
 ARG PHP_VERSION=8.6
+# PIE publishes only amd64 and arm64; its portable PHP archive also runs on arm/v7
+FROM --platform=$BUILDPLATFORM ghcr.io/php/pie:bin AS pie
+
 FROM php:${PHP_VERSION}-fpm-alpine3.24
 
 # PHP_CPPFLAGS are used by the docker-php-ext-* scripts
@@ -9,7 +12,8 @@ SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 # Install Nginx & PHP packages and extensions
 # If a package is not pinned, it's due to transient version needs per PHP version used
 # hadolint ignore=DL3018
-RUN apk add --no-cache --update \
+RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
+    apk add --no-cache --update \
     # Install nginx to serve the application
     nginx~=1 \
     # Install supervisor to run processes
@@ -44,21 +48,7 @@ RUN apk add --no-cache --update \
     gcc \
     libc-dev \
     make \
-    # PHP 8.6 and later no longer include PECL, so build the latest stable Redis release from source
-    && if command -v pecl >/dev/null 2>&1; then \
-        pecl install \
-            redis; \
-    else \
-        ( \
-            redis_version="$(curl -fsSL https://pecl.php.net/rest/r/redis/stable.txt)" \
-            && curl -fsSL "https://pecl.php.net/get/redis-${redis_version}.tgz" -o /tmp/redis.tgz \
-            && mkdir /tmp/redis \
-            && tar -xzf /tmp/redis.tgz -C /tmp/redis \
-            && docker-php-ext-install "/tmp/redis/redis-${redis_version}" \
-        ); \
-    fi \
-    && docker-php-ext-enable \
-        redis \
+    && pie install --no-cache phpredis/phpredis \
     # Configure image library
     && docker-php-ext-configure gd \
         --with-jpeg \
@@ -91,7 +81,7 @@ RUN apk add --no-cache --update \
         make \
         zlib-dev \
     # Cleanup apk add
-    && rm -rf /var/cache/apk/* /tmp/* \
+    && rm -rf /var/cache/apk/* /tmp/* /root/.pie \
     # Setup directories and permissions
     && mkdir -p /var/run/nginx /var/run/php-fpm \
     && chown -R www-data:www-data /var/run/nginx /var/run/php-fpm /var/lib/nginx /var/log/nginx \

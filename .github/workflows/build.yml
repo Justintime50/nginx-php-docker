@@ -32,4 +32,9 @@ jobs:
             test "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1/.hidden.xml)" = 403
             curl -fsS -o /dev/null http://127.0.0.1/test.css
           '
-          docker exec nginx-php /bin/sh -ec 'php -v > /dev/null 2> /tmp/php-errors; cat /tmp/php-errors; test ! -s /tmp/php-errors'
+          docker exec nginx-php /bin/sh -ec '
+            php -m > /tmp/php-modules 2> /tmp/php-errors
+            cat /tmp/php-modules /tmp/php-errors
+            test ! -s /tmp/php-errors
+            grep -x redis /tmp/php-modules
+          '

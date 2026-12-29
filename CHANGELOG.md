@@ -3,7 +3,7 @@
 ## 39 (2026-12-29)
 
 - BREAKING: Drops support for PHP 8.2 and adds PHP 8.6 as the new default
-- Builds the Redis extension from source on PHP 8.6, which no longer includes PECL
+- Installs the Redis extension with PIE instead of PECL on all supported PHP versions
 - Adds the `libwebpdemux` and `libwebpmux` runtime libraries so GD loads on PHP 8.6
 - Fixes nginx serving hidden files with static asset extensions
 - Removes `zlib-dev` after building the PHP extensions to reduce image size
