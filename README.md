@@ -15,13 +15,13 @@ A lightweight, production-ready, combined Nginx/PHP-FPM Docker image.
 
 The following features work out of the box without any configuration:
 
-- `bcmatch` is installed for math/currency functionality
+- `bcmath` is installed for math/currency functionality
 - `composer` is installed for all your PHP dependencies
 - `gd` is installed for image processing
 - `intl` is installed for internationalization and localization support
 - `msmtp` is installed and configured (see `config/msmtprc`) out of the box to send email to `Mailtrap`.
   - Logs located at `/var/log/msmtp.log`
-- `mysql_pdo` is installed as the driver for database connections
+- `pdo_mysql` is installed as the driver for database connections
 - `Nginx` serves as the web host and reverse proxy
   - Logs located at `/var/log/nginx/`
 - `npm` and `node` are installed for all your Node dependencies and scripts
@@ -30,7 +30,7 @@ The following features work out of the box without any configuration:
 - `Redis` extension is installed for caching
 - `supervisord` is installed for process management (Starting with image version `32`)
   - By default, supervisor starts `php-fpm` and `nginx`
-  - Place any additional supervisord config in `/etc/supervisord/conf.d/*.conf`
+  - Place any additional supervisord config in `/etc/supervisor/conf.d/*.conf`
   - Logs located at `/var/log/supervisord.log`
 - `zip` is installed for items that may need it (eg: Laravel, CSV/Excel)
 
@@ -46,7 +46,7 @@ This image offers platform support for the following architectures starting from
 
 ```sh
 # Dockerfile
-FROM: justintime50/nginx-php:latest
+FROM justintime50/nginx-php:latest
 
 # docker-compose
 image: justintime50/nginx-php:latest
@@ -74,11 +74,12 @@ Tags for this image follow the syntax of `PHP_VERSION-IMAGE_VERSION`; for instan
 
 ### PHP Versions
 
+- `8.6` - uses the latest release on the PHP 8.6 Alpine track. Default image. (Starting with image version `39`)
 - `8.5` - uses the latest release on the PHP 8.5 Alpine track. (Starting with image version `36`)
 - `8.4` - uses the latest release on the PHP 8.4 Alpine track. (Starting with image version `21`)
 - `8.3` - uses the latest release on the PHP 8.3 Alpine track. (Starting with image version `18`)
-- `8.2` - uses the latest release on the PHP 8.2 Alpine track. (Starting with image version `12`)
-- `8.1` - **DEPRECATED** uses the latest release on the PHP 8.1 Alpine track. (Starting with image version `9`)
+- `8.2` - **DEPRECATED** uses the latest release on the PHP 8.2 Alpine track. (Dropped support with image version `39`)
+- `8.1` - **DEPRECATED** uses the latest release on the PHP 8.1 Alpine track. (Dropped support with image version `36`)
 - `8.0` - **DEPRECATED** uses the latest release on the PHP 8.0 Alpine track. (Dropped support with image version `19`)
 - `7.4` - **DEPRECATED** uses the latest release on the PHP 7.4 Alpine track. (Dropped support with image version `19`)
 
@@ -93,7 +94,7 @@ See the [CHANGELOG](CHANGELOG.md) or the [releases](https://github.com/Justintim
 
 ## Development
 
-**Note:** Alpine Linux does not keep old versions of packages. This image pins to the relative major version to try staying flexibile. Future builds may need to be altered if packages are no longer offered.
+**Note:** Alpine Linux does not keep old versions of packages. This image pins to the relative major version to try staying flexible. Future builds may need to be altered if packages are no longer offered.
 
 ```sh
 # Test nginx configuration
@@ -117,9 +118,9 @@ GitHub Actions will automatically build and push supported tags to Docker Hub on
 ### Manual Builds
 
 ```sh
-docker build -t justintime50/nginx-php:8.0-7 --build-arg PHP_VERSION=8.0 .
+docker build -t justintime50/nginx-php:8.6-39 --build-arg PHP_VERSION=8.6 .
 
-sudo docker push justintime50/nginx-php:8.0-7
+sudo docker push justintime50/nginx-php:8.6-39
 ```
 
 ### msmtp (Mail Client)
