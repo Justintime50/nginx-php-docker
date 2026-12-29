@@ -76,6 +76,7 @@ RUN apk add --no-cache --update \
         libwebp-dev \
         libzip-dev \
         make \
+        zlib-dev \
     # Cleanup apk add
     && rm -rf /var/cache/apk/* /tmp/* \
     # Setup directories and permissions

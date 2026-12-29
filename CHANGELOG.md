@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 39 (2026-12-29)
+
+- Fixes nginx serving hidden files with static asset extensions
+- Removes `zlib-dev` after building the PHP extensions to reduce image size
+- Removes obsolete `opcache.fast_shutdown` setting (removed in PHP 7.2)
+- Fixes typos and corrects the supervisor configuration path in the README
+
 ## 38 (2026-10-21)
 
 - Bumps PHP to patch critical vulnerabilities:
