@@ -26,3 +26,9 @@ jobs:
           sleep 2
           docker exec -t nginx-php nginx -T
           docker exec -t nginx-php php-fpm --test
+          docker exec nginx-php /bin/sh -ec '
+            curl -fsS http://127.0.0.1/ | grep "PHP Version" > /dev/null
+            touch /var/www/html/public/.hidden.xml /var/www/html/public/test.css
+            test "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1/.hidden.xml)" = 403
+            curl -fsS -o /dev/null http://127.0.0.1/test.css
+          '
