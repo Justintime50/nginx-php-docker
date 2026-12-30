@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 40 (2026-12-29)
+
+- Installs the `mbstring` PHP extension when it is missing, as on PHP 8.6 where it is no longer bundled by default
+
 ## 39 (2026-12-29)
 
 - BREAKING: Drops support for PHP 8.2 and adds PHP 8.6 as the new default

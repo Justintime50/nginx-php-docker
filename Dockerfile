@@ -36,6 +36,9 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
     libwebpdemux~=1 \
     libwebpmux~=1 \
     libwebp-dev~=1 \
+    # Install mbstring dependencies
+    oniguruma~=6 \
+    oniguruma-dev~=6 \
     # Install zip for csv functionality
     libzip~=1 \
     libzip-dev~=1 \
@@ -66,6 +69,10 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
     && if [ "$(php -r 'echo version_compare(PHP_VERSION, \"8.5\", \"<\") ? 1 : 0;')" -eq 1 ]; then \
         docker-php-ext-install opcache; \
     fi \
+    # mbstring is not bundled with PHP 8.6 and later
+    && if ! php -m | grep -ix mbstring > /dev/null; then \
+        docker-php-ext-install mbstring; \
+    fi \
     # Remove dev packages once we're done using them
     && apk del \
         autoconf \
@@ -79,6 +86,7 @@ RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
         libwebp-dev \
         libzip-dev \
         make \
+        oniguruma-dev \
         zlib-dev \
     # Cleanup apk add
     && rm -rf /var/cache/apk/* /tmp/* /root/.pie \
