@@ -19,6 +19,7 @@ The following features work out of the box without any configuration:
 - `composer` is installed for all your PHP dependencies
 - `gd` is installed for image processing
 - `intl` is installed for internationalization and localization support
+- `mbstring` is installed for multibyte string handling
 - `msmtp` is installed and configured (see `config/msmtprc`) out of the box to send email to `Mailtrap`.
   - Logs located at `/var/log/msmtp.log`
 - `pdo_mysql` is installed as the driver for database connections

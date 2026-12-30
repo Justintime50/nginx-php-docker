@@ -37,4 +37,5 @@ jobs:
             cat /tmp/php-modules /tmp/php-errors
             test ! -s /tmp/php-errors
             grep -x redis /tmp/php-modules
+            grep -x mbstring /tmp/php-modules
           '
